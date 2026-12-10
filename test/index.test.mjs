@@ -7,7 +7,7 @@ import test from "node:test"
 import { checkPluginPackage } from "@niuwoai/museterm-plugin"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
-const appVersion = "1.263.0-rc1"
+const appVersion = "1.274.0-rc6"
 const lifecycleScripts = ["preinstall", "install", "postinstall", "prepare"]
 const remoteDependency = /^(?:file:|link:|git\+|git:|github:|gitlab:|bitbucket:)/
 
@@ -47,7 +47,7 @@ test("index.json names a directory and the same version", () => {
   }
 })
 
-test("every plugin package covers 1.263.0-rc1 and has no lifecycle script", () => {
+test("every plugin package covers 1.274.0-rc6 and has no lifecycle script", () => {
   const directories = pluginDirectories(join(root, "plugins"))
   assert.equal(directories.length >= 3, true)
   for (const directory of directories) {

@@ -16,14 +16,15 @@
 | `@example/museterm-repo-daily` | [niuwoai/museterm-plugin-repo-daily](https://github.com/niuwoai/museterm-plugin-repo-daily) | `palette`、`terminal.fill` | 填入 `git status --short`、`git log -5 --oneline`、`git branch --show-current`，不按回车 |
 | `@example/museterm-troubleshoot` | [niuwoai/museterm-plugin-troubleshoot](https://github.com/niuwoai/museterm-plugin-troubleshoot) | `palette`、`ai.suggest` | 按请求文本匹配本地短语，不读工作目录，不联网 |
 | `@example/museterm-recording-ledger` | [niuwoai/museterm-plugin-recording-ledger](https://github.com/niuwoai/museterm-plugin-recording-ledger) | `recording.observe`、`palette` | 录制保存后记下元数据，命令面板显示最近一条 |
+| `@example/museterm-agy-screen` | [niuwoai/museterm-plugin-agy-screen](https://github.com/niuwoai/museterm-plugin-agy-screen) | `palette`、`agent.screen.read` | 识别 Antigravity（agy）的 MCP 工具审批菜单，只读存活屏幕尾部 |
 
-清单规则以 `@niuwoai/museterm-plugin` `0.1.0-rc1` 为准。
+清单规则以 `@niuwoai/museterm-plugin` `0.2.0-rc1` 为准。
 
 ## 一个插件要满足
 
 - `engines.museterm` 覆盖应用 `1.263.0-rc1`。`>=1.263.0` 不覆盖这个 rc，因为正式版比同号 rc 新。
 - 显示名、命令标题同时有 `en` 和 `zh-Hans`。
-- 权限只能是 `palette`、`terminal.fill`、`ai.suggest`、`recording.observe`。声明了命令就必须有 `palette`。
+- 权限只能是 `palette`、`terminal.fill`、`ai.suggest`、`recording.observe`、`agent.screen.read`。声明了命令就必须有 `palette`；声明 `screenProviders` 就必须有 `agent.screen.read`。
 - 不写 `preinstall`、`install`、`postinstall`、`prepare`。
 - 依赖不用 `file:`、`link:`、`git+`、`git:`、`github:`、`gitlab:`、`bitbucket:`。
 - 入口是清单里的 `entry`，目前都是 `dist/index.js`。

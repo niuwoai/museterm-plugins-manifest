@@ -16,5 +16,11 @@
     "version": "0.1.0",
     "description": "录制保存后记下允许的元数据，并在命令面板里显示最近一条。",
     "repository": "niuwoai/museterm-plugin-recording-ledger"
+  },
+  {
+    "name": "@example/museterm-agy-screen",
+    "version": "0.1.0",
+    "description": "识别 Antigravity（agy）的 MCP 工具审批菜单；只读存活屏幕尾部，结果作为低置信度观察。",
+    "repository": "niuwoai/museterm-plugin-agy-screen"
   }
 ]

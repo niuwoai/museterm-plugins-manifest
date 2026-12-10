@@ -1,0 +1,59 @@
+{
+  "name": "@example/museterm-agy-screen",
+  "version": "0.1.0",
+  "description": "Detect Antigravity (agy) MCP tool approval menus from the live screen tail.",
+  "license": "LicenseRef-MuseTerm-Proprietary",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/niuwoai/museterm-plugin-agy-screen.git"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/classify.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  },
+  "museterm": {
+    "schemaVersion": 1,
+    "engines": {
+      "museterm": ">=1.274.0-rc6"
+    },
+    "entry": "dist/index.js",
+    "displayName": {
+      "en": "AGY MCP screen detector",
+      "zh-Hans": "AGY MCP 屏幕识别"
+    },
+    "permissions": ["palette", "agent.screen.read"],
+    "commands": [
+      {
+        "id": "status",
+        "title": {
+          "en": "Detector status",
+          "zh-Hans": "识别器状态"
+        },
+        "subtitle": {
+          "en": "Explain what this detector recognizes",
+          "zh-Hans": "说明这个识别器识别的界面"
+        },
+        "symbol": "eye",
+        "priority": 10,
+        "export": "status"
+      }
+    ],
+    "screenProviders": [
+      {
+        "id": "agy-mcp",
+        "kinds": ["agy"],
+        "export": "classifyScreen",
+        "ruleVersion": 1,
+        "priority": 100
+      }
+    ]
+  }
+}
