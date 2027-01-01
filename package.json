@@ -1,7 +1,7 @@
 {
   "name": "museterm-plugins-manifest",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MuseTerm 插件索引。校验 index.json 与各插件清单，不发布。",
   "license": "LicenseRef-MuseTerm-Proprietary",
   "type": "module",

@@ -9,10 +9,11 @@
 - 根目录的 `index.json`：数组。每项有 `name`、`version`、`description`，以及 `repository`（`owner/repo`）。应用安装时只用前三项。
 - `plugins/<包名>/`：与 `name` 完全一致的目录，里面是已经编译好的插件。`@example/museterm-repo-daily` 就是 `plugins/@example/museterm-repo-daily/`。宿主不编译 TypeScript，所以 `dist/index.js` 要随索引一起提交。
 
-每个示例另外有自己的源码仓库。改插件先改那个仓库，再把编译结果同步回这里。
+原有四个示例另外有自己的源码仓库。改插件先改那个仓库，再把编译结果同步回这里。
 
 | 包 | 源码仓库 | 权限 | 做什么 |
 | --- | --- | --- | --- |
+| `@niuwoai/museterm-mcp-quickstart` | [本仓库源码](plugins/@niuwoai/museterm-mcp-quickstart) | `palette`、`terminal.fill` | 在非生产本地标签页填入 CLI 检查、MCP 注册查询或练习标记，详见 [Agent 接入指南](https://museterm.app/agents.html) |
 | `@example/museterm-repo-daily` | [niuwoai/museterm-plugin-repo-daily](https://github.com/niuwoai/museterm-plugin-repo-daily) | `palette`、`terminal.fill` | 填入 `git status --short`、`git log -5 --oneline`、`git branch --show-current`，不按回车 |
 | `@example/museterm-troubleshoot` | [niuwoai/museterm-plugin-troubleshoot](https://github.com/niuwoai/museterm-plugin-troubleshoot) | `palette`、`ai.suggest` | 按请求文本匹配本地短语，不读工作目录，不联网 |
 | `@example/museterm-recording-ledger` | [niuwoai/museterm-plugin-recording-ledger](https://github.com/niuwoai/museterm-plugin-recording-ledger) | `recording.observe`、`palette` | 录制保存后记下元数据，命令面板显示最近一条 |

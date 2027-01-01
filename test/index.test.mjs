@@ -68,3 +68,37 @@ test("every plugin package covers 1.274.0-rc6 and has no lifecycle script", () =
     statSync(join(directory, "src", "index.ts"))
   }
 })
+
+const quickstart = join(root, "plugins/@niuwoai/museterm-mcp-quickstart")
+const { museterm } = JSON.parse(readFileSync(join(quickstart, "package.json"), "utf8"))
+const entry = await import("../plugins/@niuwoai/museterm-mcp-quickstart/dist/index.js")
+const expected = {
+  cli: "test -x \"$HOME/.local/bin/museterm\" && printf 'CLI ready\\n'",
+  codex: "codex mcp get museterm",
+  claude: "claude mcp get museterm",
+  marker: "printf 'demo-824\\n'",
+}
+const local = { targetKind: "local", environment: "local" }
+
+test("quickstart requests only command palette and fill permissions", () => {
+  assert.deepEqual(museterm.permissions, ["palette", "terminal.fill"])
+  assert.deepEqual(museterm.commands.map(c => c.id), Object.keys(expected))
+})
+
+for (const command of museterm.commands) {
+  const handler = entry[command.export]
+  const commandID = command.id
+  test(commandID + " fills one literal line matching both previews", () => {
+    const result = handler({commandID, tab:local})
+    assert.deepEqual(result, {type:"fill", command:expected[commandID]})
+    assert.doesNotMatch(result.command, /[\r\n\0]/)
+    for (const locale of ["en","zh-Hans"]) assert.equal(command.subtitle[locale], result.command)
+  })
+  test(commandID + " rejects mismatched commands and ineligible tabs", () => {
+    assert.throws(() => handler({commandID:"other", tab:local}), /Unexpected command/)
+    for (const tab of [undefined, {}, {...local, targetKind:"ssh"}, {...local, environment:"production"},
+      {...local, environment:"unknown"}, {targetKind:"local"}]) {
+      assert.throws(() => handler({commandID, tab}), /practice tab/)
+    }
+  })
+}
