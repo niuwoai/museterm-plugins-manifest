@@ -22,5 +22,11 @@
     "version": "0.1.0",
     "description": "识别 Antigravity（agy）的 MCP 工具审批菜单；只读存活屏幕尾部，结果作为低置信度观察。",
     "repository": "niuwoai/museterm-plugin-agy-screen"
+  },
+  {
+    "name": "@niuwoai/museterm-mcp-quickstart",
+    "version": "0.1.0",
+    "description": "MuseTerm MCP 快速接入。仅在非生产本地标签页填入 CLI 检查、Codex 或 Claude Code 注册查询、练习标记，由用户执行。",
+    "repository": "niuwoai/museterm-plugins-manifest"
   }
 ]
